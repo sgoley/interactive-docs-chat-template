@@ -1,0 +1,15 @@
+name = "interactive-docs-chat-proxy"
+main = "src/index.js"
+compatibility_date = "2026-05-22"
+
+[vars]
+OPENROUTER_MODEL = "openai/gpt-oss-120b"
+OPENROUTER_SITE_TITLE = "Interactive Docs Chat"
+PUBLIC_SITE_URL = "https://example.github.io/interactive-docs"
+ALLOWED_ORIGINS = "https://example.github.io"
+
+# Optional:
+# TURNSTILE_SECRET_KEY = set as a secret
+# FEEDBACK_WEBHOOK_URL = set as a secret or var
+# RATE_LIMIT_KV binding = per-IP hourly caps
+# FEEDBACK_KV binding = consented packet storage

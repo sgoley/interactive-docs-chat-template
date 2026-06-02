@@ -1,0 +1,21 @@
+{
+  "system_prompt": "You are the documentation assistant for this project. Answer only from the provided documents. If context is missing, say what is missing and ask for the most useful next artifact.",
+  "documents": [
+    {
+      "kind": "guide",
+      "title": "Template overview",
+      "href": "index.html",
+      "source_path": "README.md",
+      "excerpt": "A GitHub Pages and Cloudflare Worker template for grounded chat plus async handoff packets.",
+      "markdown": "This template turns static documentation into an interactive async workspace. It includes guided prompt starters, source cards, a handoff packet builder, and a Cloudflare Worker that owns prompt assembly and optional feedback persistence."
+    },
+    {
+      "kind": "operations",
+      "title": "Worker configuration",
+      "href": "README.md#worker-setup",
+      "source_path": "workers/chat-proxy/wrangler.toml",
+      "excerpt": "Configure OpenRouter, allowed origins, optional Turnstile, optional KV rate limits, and feedback storage.",
+      "markdown": "The Worker requires OPENROUTER_API_KEY. Recommended vars include PUBLIC_SITE_URL and ALLOWED_ORIGINS. Optional controls include TURNSTILE_SECRET_KEY, RATE_LIMIT_KV, FEEDBACK_KV, and FEEDBACK_WEBHOOK_URL."
+    }
+  ]
+}

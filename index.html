@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive Docs Workspace</title>
+    <meta
+      name="description"
+      content="A template for static docs with grounded chat and async handoff packets."
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Interactive Docs</a>
+      <nav aria-label="Main navigation">
+        <a href="#chat">Chat</a>
+        <a href="#packet-form">Packet</a>
+        <a href="assets/data/site-context.json">Context JSON</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Static docs, live interface</p>
+        <h1>Turn documentation into an async workspace.</h1>
+        <p>
+          Visitors can ask grounded questions, see source cards, and leave a
+          structured packet you can reuse for support, product discovery, or
+          project planning.
+        </p>
+        <a class="btn primary" href="#chat">Open the workbench</a>
+      </section>
+
+      <section class="lanes">
+        <article>
+          <span>01</span>
+          <h2>Ground</h2>
+          <p>Answers come from your curated docs context, not arbitrary prompts.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Guide</h2>
+          <p>Prompt starters and modes shape useful async conversations.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Capture</h2>
+          <p>Handoff packets preserve goals, constraints, evidence, and transcript.</p>
+        </article>
+      </section>
+
+      <section class="workbench" id="chat">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Workbench</p>
+            <h2>Ask, inspect, hand off</h2>
+          </div>
+          <div class="modes" aria-label="Conversation mode">
+            <button class="chip active" type="button" data-chat-mode="discover">Discover</button>
+            <button class="chip" type="button" data-chat-mode="support">Support</button>
+            <button class="chip" type="button" data-chat-mode="brief">Brief</button>
+            <button class="chip" type="button" data-chat-mode="feedback">Feedback</button>
+          </div>
+        </div>
+
+        <div class="starters" aria-label="Prompt starters">
+          <button type="button" data-prompt="Summarize the most important concepts in these docs.">Summarize concepts</button>
+          <button type="button" data-prompt="Help me troubleshoot my implementation using the available docs.">Troubleshoot</button>
+          <button type="button" data-prompt="Interview me for the context needed to write a useful issue or project brief.">Build a brief</button>
+          <button type="button" data-prompt="What feedback would be most useful for improving these docs?">Leave feedback</button>
+        </div>
+
+        <div class="workspace-grid">
+          <div
+            id="native-chat"
+            data-chat-endpoint="https://YOUR-WORKER.workers.dev/chat"
+            data-feedback-endpoint="https://YOUR-WORKER.workers.dev/feedback"
+          >
+            <div id="chat-thread" class="chat-thread" aria-live="polite"></div>
+            <form id="chat-form" class="chat-form" autocomplete="off">
+              <label class="sr-only" for="chat-input">Message</label>
+              <textarea id="chat-input" maxlength="2400" rows="2" placeholder="Ask about the docs or what context to leave..." required></textarea>
+              <button class="btn primary" type="submit">Send</button>
+            </form>
+          </div>
+          <aside class="sources" aria-label="Sources used">
+            <h3>Sources used</h3>
+            <div id="source-cards"><p class="muted">Ask a question to see matching docs.</p></div>
+          </aside>
+        </div>
+
+        <form id="packet-form" class="packet">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Capture</p>
+              <h2>Handoff packet</h2>
+            </div>
+            <button class="btn ghost" type="button" data-clear-packet>Clear draft</button>
+          </div>
+          <div class="packet-grid">
+            <label><span>Name/contact</span><input name="contact" /></label>
+            <label><span>Stage</span><select name="stage"><option>Exploring</option><option>Support</option><option>Planning</option><option>Feedback</option></select></label>
+            <label><span>Goal</span><textarea name="goal" rows="3"></textarea></label>
+            <label><span>Context and constraints</span><textarea name="context" rows="4"></textarea></label>
+            <label><span>Evidence links</span><textarea name="evidence" rows="4"></textarea></label>
+          </div>
+          <label class="consent"><input name="consent" type="checkbox" value="yes" /> I consent to this packet being stored or forwarded by the site owner. I have not included secrets or confidential data.</label>
+          <div class="actions">
+            <button class="btn ghost" type="button" data-copy-packet>Copy packet</button>
+            <button class="btn ghost" type="button" data-download-packet>Download JSON</button>
+            <button class="btn primary" type="button" data-send-packet>Send packet</button>
+          </div>
+          <p id="packet-status" class="muted" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="assets/js/site.js"></script>
+  </body>
+</html>
